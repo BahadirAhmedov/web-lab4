@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Прогноз погоды для текущего местоположения и выбранных городов">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Погода</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-sky="default">
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title"><img class="header__logo" src="images/weather/partly.svg" alt="" width="64" height="64">Погода</h1>
+      <div class="header__actions">
+        <span class="header__updated" id="updated-at" aria-live="polite"></span>
+        <button type="button" class="btn btn--glass" id="refresh-btn" disabled>
+          <span class="ui-icon ui-icon--refresh btn__icon" aria-hidden="true"></span>
+          <span>Обновить</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Список локаций" hidden></nav>
+
+    <main class="view" id="view" aria-live="polite"></main>
+
+    <footer class="footer">
+      Данные о погоде: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+  </div>
+
+  <dialog class="modal" id="add-dialog" aria-labelledby="add-dialog-title">
+    <div class="modal__body">
+      <div class="modal__head">
+        <h2 class="modal__title" id="add-dialog-title">Добавить город</h2>
+        <button type="button" class="icon-btn" id="add-dialog-close" aria-label="Закрыть"><span class="ui-icon ui-icon--close" aria-hidden="true"></span></button>
+      </div>
+      <p class="modal__hint">Начните вводить название и выберите город из списка.</p>
+      <div id="add-dialog-form"></div>
+    </div>
+  </dialog>
+
+  <template id="city-form-template">
+    <form class="city-form" novalidate>
+      <label class="city-form__label">Город</label>
+      <div class="city-form__row">
+        <div class="city-form__field">
+          <div class="combobox">
+            <input class="input combobox__input" type="text" role="combobox" autocomplete="off" spellcheck="false"
+                   aria-autocomplete="list" aria-expanded="false" placeholder="Например, Москва">
+            <ul class="combobox__list" role="listbox" hidden></ul>
+          </div>
+          <p class="city-form__error" role="alert"></p>
+        </div>
+        <button type="submit" class="btn btn--primary city-form__submit">Добавить</button>
+      </div>
+    </form>
+  </template>
+</body>
+</html>
