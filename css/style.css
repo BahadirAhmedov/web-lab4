@@ -863,3 +863,78 @@ a {
   to   { background-position: -200% 0; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 2s !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .app {
+    padding: 24px 32px;
+    gap: 20px;
+  }
+
+  .forecast {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "current daily"
+      "hourly  daily";
+    align-items: start;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header__title {
+    font-size: 1.25rem;
+  }
+
+  .header__updated {
+    display: none;
+  }
+
+  .tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tab-add {
+    justify-content: center;
+  }
+
+  .city-form__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .daily__row {
+    grid-template-columns: minmax(64px, 1fr) 28px 46px 34px minmax(24px, 1fr) 34px;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .daily__row {
+    grid-template-columns: minmax(60px, 1fr) 26px 32px minmax(20px, 1fr) 32px;
+  }
+
+  .daily__precip {
+    display: none;
+  }
+}
