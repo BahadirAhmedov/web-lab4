@@ -134,9 +134,11 @@ async function loadWeather(location) {
 
   try {
     const data = await fetchForecast(location);
+    if (entries.get(location.id)?.requestId !== requestId) return;
     entries.set(location.id, { status: 'success', data, error: null, requestId });
     lastUpdated = new Date();
   } catch (error) {
+    if (entries.get(location.id)?.requestId !== requestId) return;
     entries.set(location.id, { status: 'error', data: null, error: error.message, requestId });
   }
   render();
